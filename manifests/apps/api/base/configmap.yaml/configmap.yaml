@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  labels:
+    app: api
+data:
+  APP_NAME: "globomantics-api"
+  LOG_LEVEL: "info"
+  API_PORT: "8080"
+
+
+
+
+
+
+
+
+
+

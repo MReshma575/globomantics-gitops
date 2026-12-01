@@ -21,6 +21,17 @@ manifests/
       overlays/
         dev/                # namespace dev, 1 replica, debug logging, alpine image
         prod/               # namespace prod, 3 replicas, higher CPU/memory limits
+    api/
+      base/                 # environment-agnostic manifests
+        deployment.yaml     # api Deployment, port 8080
+        service.yaml        # ClusterIP Service, port 8080
+        ingress.yaml        # NGINX Ingress, api.example.com
+        hpa.yaml            # autoscaling 2-6 replicas at 70% CPU
+        configmap.yaml      # application configuration
+        kustomization.yaml
+      overlays/
+        dev/                # namespace dev, 1 replica, debug logging, port 8080
+        prod/               # namespace prod, 3 replicas, higher CPU/memory limits, port 8080
 argocd/
   application.yaml          # Argo CD Application for web → overlays/prod
 docs/
